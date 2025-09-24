@@ -1,0 +1,6 @@
+@SubscriptionsAPI_HostAddress = http://localhost:5296
+
+GET {{SubscriptionsAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
