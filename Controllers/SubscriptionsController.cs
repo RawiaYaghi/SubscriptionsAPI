@@ -24,7 +24,7 @@ namespace SubscriptionsAPI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll(GetAllSubscriptionRequest request)
+        public async Task<IActionResult> GetAll([FromQuery] GetAllSubscriptionRequest request)
         {
             var response = await _subscriptionService.GetAll(request);
 
@@ -42,15 +42,20 @@ namespace SubscriptionsAPI.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateSubscriptionRequest request)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
             var subscription = await _subscriptionService.Create(request);
             return CreatedAtAction(nameof(GetById), new { id = subscription.Id }, subscription);
         }
 
-        [HttpPut("{id}")]
+        [HttpPut]
         public async Task<IActionResult> Update(UpdateSubscriptionRequest request)
         {
-            await _subscriptionService.UpdateAsync(request);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+            var result = await _subscriptionService.UpdateAsync(request);
 
+            if (!result) return NotFound();
             return NoContent();
         }
 
@@ -63,7 +68,6 @@ namespace SubscriptionsAPI.Controllers
             return NoContent();
         }
 
-        // GET /api/subscriptions/report
         [HttpGet("report")]
         public async Task<IActionResult> GetReport()
         {

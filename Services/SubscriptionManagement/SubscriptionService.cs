@@ -32,7 +32,6 @@ namespace SubscriptionsAPI.Services.SubscriptionManagement
                 Price = request.Price,
                 DurationDays = request.DurationDays,
                 Status = request.Status,
-                CreatedAt = request.CreatedAt
             };
 
             try
@@ -144,14 +143,14 @@ namespace SubscriptionsAPI.Services.SubscriptionManagement
             }
         }
 
-        public async Task UpdateAsync(UpdateSubscriptionRequest request)
+        public async Task<bool> UpdateAsync(UpdateSubscriptionRequest request)
         {
             _logger.LogInformation("Updating subscription with ID {Id}", request.Id);
 
             var sub = await _context.Subscriptions.FindAsync(request.Id);
             if (sub == null)
             {
-                return;
+                return false;
             }
             try
             {
@@ -163,6 +162,7 @@ namespace SubscriptionsAPI.Services.SubscriptionManagement
 
 
                 await _context.SaveChangesAsync();
+                return true;
             }
             catch (Exception ex)
             {

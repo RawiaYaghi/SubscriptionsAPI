@@ -15,7 +15,7 @@ namespace SubscriptionsAPI.Services.Interfaces
 
         Task<SubscriptionDTO?> GetByIdAsync(int id);
         Task<bool> DeleteAsync(int id);
-        Task UpdateAsync(UpdateSubscriptionRequest request);
+        Task<bool> UpdateAsync(UpdateSubscriptionRequest request);
         Task<SubscriptionReportResponse> GenerateReportAsync();
 
     }

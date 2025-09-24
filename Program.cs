@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 
 using SubscriptionsAPI.Data;
+using SubscriptionsAPI.Services.Interfaces;
+using SubscriptionsAPI.Services.SubscriptionManagement;
 using System;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +22,7 @@ builder.Services.AddDbContext<SubscriptionDbContext>(options =>
         errorNumbersToAdd: null));
 });
 
+builder.Services.AddTransient<ISubscriptionService, SubscriptionService>();
 
 
 builder.Services.AddControllers();
